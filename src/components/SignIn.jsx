@@ -2,38 +2,31 @@ import { useActionState } from "react";
 import "../css/signin.css";
 import supabaseClient from "../supabase-client";
 import { Link } from "react-router-dom";
-
-async function SignThem({ email, password }) {
-  try {
-    const {
-      data: { session },
-      error,
-    } = await supabaseClient.auth.signInWithPassword({ email, password });
-    if (error) {
-      throw error;
-      return "not successfull";
-    }
-    return "successfull";
-  } catch (error) {
-    console.log(error);
-  }
-}
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function SignIn() {
-  const [data, submitAction, isPending] = useActionState(
+  const { SignThem } = useAuth();
+  const navigate = useNavigate();
+  const [errors, submitAction, isPending] = useActionState(
     async (prevState, formData) => {
-      const result = await SignThem({
+      const { data, error } = await SignThem({
         email: formData.get("email"),
         password: formData.get("password"),
       });
-      console.log(result + "in the SignIn function");
+      // following if doesnt server any function since if there was error it will be handled by the function i called
+      if (error) {
+        console.log(error);
+        return error;
+      }
+      navigate("/dashboard");
     },
     "",
   );
 
   return (
     <>
-      <h1 className="landing-header">Paper Like A Boss</h1>
+      <h1 className="landing-header">Mobile 4 You</h1>
 
       <div className="sign-form-container">
         {/* action={submitAction} replaces onSubmit + e.preventDefault() */}
