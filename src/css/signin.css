@@ -1,0 +1,61 @@
+.landing-header {
+  text-align: center;
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(90deg, #1f4d2c, #4caf6a); /* dark → light green */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent; /* lets the gradient show through the text */
+}
+
+.sign-form-container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 2.5rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+}
+
+.sign-form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.form-title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.form-link {
+  color: inherit;
+}
+
+.form-input {
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  background: #b8c0cc;
+  border: 1px solid #a9b2bf;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.form-button {
+  margin-top: 1.5rem;
+  padding: 0.9rem;
+  background: #275236;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.form-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-error {
+  color: #b00020;
+  margin-top: 1rem;
+}
