@@ -8,20 +8,6 @@ import supabaseClient from "../supabase-client";
 // Create the context: an empty "channel" that components can read from.
 // Not exported: other files use the Provider and the useAuth hook below instead.
 const AuthContext = createContext();
-async function SignThem({ email, password }) {
-  try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password,
-    });
-    if (error) {
-      throw error;
-    }
-    return { data: data, error: error };
-  } catch (error) {
-    console.log(error);
-  }
-}
 
 // The Provider component. Wrap the app in it (in main.jsx) so every
 // component inside can reach the auth data.
@@ -33,8 +19,23 @@ export const AuthContextProvider = ({ children }) => {
   // undefined = "haven't checked yet" (still loading)
   // null      = "checked, nobody is logged in"
   // an object = "logged in"
-  const [session, setSession] = useState("messi is there");
+  const [session, setSession] = useState(null);
 
+  async function SignThem({ email, password }) {
+    try {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password,
+      });
+      if (error) {
+        return { data: data, error: error, success: false };
+      }
+      setSession(data.session);
+      return { data: data, error: error, success: true };
+    } catch (error) {
+      console.log(error);
+    }
+  }
   useEffect(() => {
     async function getInitialSession() {
       try {

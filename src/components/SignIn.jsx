@@ -10,18 +10,26 @@ function SignIn() {
   const navigate = useNavigate();
   const [errors, submitAction, isPending] = useActionState(
     async (prevState, formData) => {
-      const { data, error } = await SignThem({
-        email: formData.get("email"),
-        password: formData.get("password"),
-      });
-      // following if doesnt server any function since if there was error it will be handled by the function i called
-      if (error) {
-        console.log(error);
-        return error;
+      try {
+        const { data, error, success } = await SignThem({
+          email: formData.get("email"),
+          password: formData.get("password"),
+        });
+        // following if doesnt server any function since if there was error it will be handled by the function i called
+        if (error) {
+          console.log(error);
+          return new Error(error);
+        }
+        if (success && data.session) {
+          navigate("/dashboard");
+        }
+      } catch (error) {
+        console.log("sign in error:", error.message);
+        return new Error(error);
       }
-      navigate("/dashboard");
+      return null;
     },
-    "",
+    null,
   );
 
   return (
@@ -65,11 +73,11 @@ function SignIn() {
           </button>
 
           {/* role="alert" makes screen readers read the error out */}
-          {/* {error && (
+          {errors && (
             <p role="alert" className="form-error">
-              {error}
+              {errors.message}
             </p>
-          )} */}
+          )}
         </form>
       </div>
     </>
