@@ -19,21 +19,42 @@ export const AuthContextProvider = ({ children }) => {
   // undefined = "haven't checked yet" (still loading)
   // null      = "checked, nobody is logged in"
   // an object = "logged in"
-  const [session, setSession] = useState(null);
+  const [session, setSession] = useState();
 
-  async function SignThem({ email, password }) {
+  async function signInUser({ email, password }) {
     try {
       const { data, error } = await supabaseClient.auth.signInWithPassword({
         email,
         password,
       });
       if (error) {
-        return { data: data, error: error, success: false };
+        return { error: error.message, success: false };
       }
-      setSession(data.session);
-      return { data: data, error: error, success: true };
+      console.log("Sign in Success");
+      return { data: data, success: true };
     } catch (error) {
-      console.log(error);
+      console.log("Unexpected Error:", error.message);
+      return {
+        error: "Unexpected Error happened. Please try again.",
+        success: false,
+      };
+    }
+  }
+
+  async function signOutUser() {
+    try {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) {
+        console.log("Supabase Sign Out Error", error.message);
+        return { success: false, error: error.message };
+      }
+      return { success: true };
+    } catch (error) {
+      console.log("Unexpected Error", error.message);
+      return {
+        error: "Unexpected Error happened during sign out. Please try again.",
+        success: false,
+      };
     }
   }
   useEffect(() => {
@@ -59,7 +80,7 @@ export const AuthContextProvider = ({ children }) => {
   return (
     // Provide the value to everything inside.
     // Any component wrapped by this can read `session`.
-    <AuthContext.Provider value={{ session, SignThem }}>
+    <AuthContext.Provider value={{ session, signInUser, signOutUser }}>
       {children}
     </AuthContext.Provider>
   );
