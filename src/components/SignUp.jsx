@@ -3,6 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import supabaseClient from "../supabase-client";
 import "../css/signup.css";
 
+// this is working now
+
 const SignUp = () => {
   const navigate = useNavigate();
 
