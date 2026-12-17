@@ -2,23 +2,30 @@ import { useActionState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import supabaseClient from "../supabase-client";
 import "../css/signup.css";
-
+import { useAuth } from "../context/AuthContext";
 // this is working now
 
 const SignUp = () => {
   const navigate = useNavigate();
+  const { signUpUser } = useAuth();
 
   const [error, signMeUp, isPending] = useActionState(
     async (prevState, formData) => {
-      const { data, error } = await supabaseClient.auth.signUp({
-        email: formData.get("email"), // matches name="email"
-        password: formData.get("password"), // matches name="password"
-      });
+      try {
+        const { success, data, error } = await signUpUser({
+          email: formData.get("email"), // matches name="email"
+          password: formData.get("password"), // matches name="password"
+        });
 
-      if (error) return new Error(error.message); // shown under the form
-
-      navigate("/dashboard");
-      return null;
+        if (error) return new Error(error);
+        else if (data?.session && success) {
+          navigate("/dashboard");
+          return null;
+        } // shown under the form
+      } catch (error) {
+        console.log("Unexpected Error in SignUp Component");
+        return new Error(error.message);
+      }
     },
     null,
   );

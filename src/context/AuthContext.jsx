@@ -57,6 +57,23 @@ export const AuthContextProvider = ({ children }) => {
       };
     }
   }
+
+  async function signUpUser({ email, password }) {
+    try {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+      });
+      if (error) {
+        console.log("Sign Up Error", error.message);
+        return { error: error.message };
+      }
+      return { success: true, data: data };
+    } catch (error) {
+      console.log("Unexpected error during the Sign Up: ", error.message);
+      return { error: error.message };
+    }
+  }
   useEffect(() => {
     async function getInitialSession() {
       try {
@@ -80,7 +97,9 @@ export const AuthContextProvider = ({ children }) => {
   return (
     // Provide the value to everything inside.
     // Any component wrapped by this can read `session`.
-    <AuthContext.Provider value={{ session, signInUser, signOutUser }}>
+    <AuthContext.Provider
+      value={{ session, signInUser, signOutUser, signUpUser }}
+    >
       {children}
     </AuthContext.Provider>
   );
