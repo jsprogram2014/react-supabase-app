@@ -6,8 +6,9 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 function SignIn() {
-  const { signInUser } = useAuth();
+  const { signInUser, session } = useAuth();
   const navigate = useNavigate();
+
   const [errors, submitAction, isPending] = useActionState(
     async (prevState, formData) => {
       try {

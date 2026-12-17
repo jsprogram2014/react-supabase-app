@@ -19,7 +19,7 @@ function Header({ title = "Sales Team Dashboard" }) {
       console.log(error);
       setError(error);
     } else {
-      navigate("/");
+      navigate("/signin");
     }
   }
   return (
