@@ -18,6 +18,9 @@ const fetchMetric = async () => {
   }
 };
 
+// Bar colours for the chart (styling only)
+const barColors = ["#6366f1", "#ec4899", "#f59e0b", "#10b981", "#06b6d4", "#8b5cf6"];
+
 const Dashboard = () => {
   const [datas, setDatas] = React.useState([]);
 
@@ -94,17 +97,21 @@ const Dashboard = () => {
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column" }}>
+    <div className="dashboard">
       <h1>Total Sales for this Quarter</h1>
 
-      <div style={{ height: "350px", marginBottom: "40px" }}>
+      <div className="chart-box">
         <Chart
           options={{
             data: chartData,
             primaryAxis,
             secondaryAxes,
             type: "bar",
-            defaultColors: ["#54f567"],
+            defaultColors: ["#6366f1"],
+            // one colour per bar, cycling through the palette
+            getDatumStyle: (datum) => ({
+              color: barColors[datum.index % barColors.length],
+            }),
             tooltip: { show: false },
           }}
         />

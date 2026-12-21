@@ -24,7 +24,7 @@ function Header({ title = "Sales Team Dashboard" }) {
   }
   return (
     <header className="header">
-      {email && <h4>Signed in as :{email}</h4>}
+      {email && <h4 className="header__user">Signed in as :{email}</h4>}
       <button type="submit" className="header__signout" onClick={handleSignOut}>
         Sign out
       </button>
