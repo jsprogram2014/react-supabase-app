@@ -12,9 +12,15 @@ const SignUp = () => {
   const [error, signMeUp, isPending] = useActionState(
     async (prevState, formData) => {
       try {
+        const email = formData.get("email");
+        const password = formData.get("password");
+        const name = formData.get("name");
+        const accountType = formData.get("account-type");
         const { success, data, error } = await signUpUser({
-          email: formData.get("email"), // matches name="email"
-          password: formData.get("password"), // matches name="password"
+          email,
+          password,
+          name,
+          accountType,
         });
 
         if (error) return new Error(error);
@@ -42,6 +48,9 @@ const SignUp = () => {
             Already have an account? <Link to="/">Sign in</Link>
           </p>
 
+          <label htmlFor="name">Name</label>
+          <input type="text" id="name" name="name" disabled={isPending} />
+
           <label htmlFor="email01" className="auth-label">
             Email
           </label>
@@ -68,7 +77,13 @@ const SignUp = () => {
             disabled={isPending}
             aria-invalid={error ? "true" : "false"}
           />
-
+          <fieldset>
+            <legend>Select your role</legend>
+            <label>Admin</label>
+            <input type="radio" name="account-type" value="admin" />
+            <label>Sales Rep</label>
+            <input type="radio" name="account-type" value="rep" />
+          </fieldset>
           <button
             type="submit"
             className="auth-button"
