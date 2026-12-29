@@ -15,12 +15,12 @@ const SignUp = () => {
         const email = formData.get("email");
         const password = formData.get("password");
         const name = formData.get("name");
-        const accountType = formData.get("account-type");
+        const account_type = formData.get("account-type");
         const { success, data, error } = await signUpUser({
           email,
           password,
           name,
-          accountType,
+          account_type,
         });
 
         if (error) return new Error(error);

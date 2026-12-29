@@ -58,7 +58,7 @@ export const AuthContextProvider = ({ children }) => {
     }
   }
 
-  async function signUpUser({ email, password, name, accountType }) {
+  async function signUpUser({ email, password, name, account_type }) {
     try {
       const { data, error } = await supabaseClient.auth.signUp({
         email: email.toLowerCase(),
@@ -66,7 +66,7 @@ export const AuthContextProvider = ({ children }) => {
         options: {
           data: {
             name: name,
-            accountType: accountType,
+            account_type: account_type,
           },
         },
       });
