@@ -49,7 +49,13 @@ const SignUp = () => {
           </p>
 
           <label htmlFor="name">Name</label>
-          <input type="text" id="name" name="name" disabled={isPending} />
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            disabled={isPending}
+          />
 
           <label htmlFor="email01" className="auth-label">
             Email
@@ -79,10 +85,16 @@ const SignUp = () => {
           />
           <fieldset>
             <legend>Select your role</legend>
-            <label>Admin</label>
-            <input type="radio" name="account-type" value="admin" />
-            <label>Sales Rep</label>
-            <input type="radio" name="account-type" value="rep" />
+            <label htmlFor="admin">Admin</label>
+            <input
+              type="radio"
+              name="account-type"
+              required
+              value="admin"
+              id="admin"
+            />
+            <label htmlFor="rep">Sales Rep</label>
+            <input type="radio" name="account-type" value="rep" id="rep" />
           </fieldset>
           <button
             type="submit"

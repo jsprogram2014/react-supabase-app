@@ -7,7 +7,7 @@ set search_path = '' -- prevent search path injection attacks
 as $$ -- marks the start and the end of function body
 begin -- within the begin and end we says what we needs to happens when function runs
     insert into public.user_profiles (id,name,account_type)
-    value (
+    values (
         new.id,
         new.raw_user_meta_data ->> 'name', -- accessing name in user meta data
         new.raw_user_meta_data ->> 'account_type'
